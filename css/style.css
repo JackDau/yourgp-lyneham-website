@@ -3925,3 +3925,12 @@ footer p a:not([class]), footer li a:not([class]) {
 .page #staff-info {
 	margin-bottom: 40px;
 }
+
+.page-id-21 .staff-member .top-content .card-days {
+	display: block;
+	padding: 0 2%;
+	margin-top: 0.2em;
+	font-size: 11px;
+	line-height: 1.3;
+	color: #666;
+}
