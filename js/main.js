@@ -221,3 +221,26 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
 });
+
+/* Doctors page: make every doctor card the same height as the tallest one */
+(function() {
+  function equalizeCards() {
+    var grid = document.querySelector('.staff-grid');
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.staff-member'));
+    if (!cards.length) return;
+    var tops = cards.map(function(c) { return c.querySelector('.top-content'); });
+    var saved = cards.map(function(c) { return c.style.display; });
+    cards.forEach(function(c) { c.style.display = ''; });
+    tops.forEach(function(t) { if (t) t.style.minHeight = ''; });
+    var multiColumn = cards[0].offsetWidth < grid.offsetWidth * 0.6;
+    var max = 0;
+    if (multiColumn) tops.forEach(function(t) { if (t) max = Math.max(max, t.offsetHeight); });
+    cards.forEach(function(c, i) { c.style.display = saved[i]; });
+    if (multiColumn) tops.forEach(function(t) { if (t) t.style.minHeight = max + 'px'; });
+  }
+  document.addEventListener('DOMContentLoaded', equalizeCards);
+  window.addEventListener('load', equalizeCards);
+  var timer;
+  window.addEventListener('resize', function() { clearTimeout(timer); timer = setTimeout(equalizeCards, 150); });
+})();
