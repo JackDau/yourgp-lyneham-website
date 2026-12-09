@@ -3934,3 +3934,13 @@ footer p a:not([class]), footer li a:not([class]) {
 	line-height: 1.3;
 	color: #666;
 }
+
+.page-id-21 .staff-member .top-content .card-interests {
+	display: block;
+	padding: 0 2%;
+	margin-top: 0.2em;
+	font-size: 11px;
+	line-height: 1.3;
+	color: #333;
+	font-style: italic;
+}
