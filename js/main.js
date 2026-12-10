@@ -107,11 +107,15 @@ document.addEventListener('DOMContentLoaded', function() {
       sidebar.style.width = '';
       if (window.innerWidth <= 992) return;
       var rect = sidebar.getBoundingClientRect();
-      if (window.scrollY > rect.top + window.scrollY - 20) {
+      // Only pin it if it fits on screen, and never let it slide past the end of the page content
+      if (window.scrollY > rect.top + window.scrollY - 20 && sidebar.offsetHeight + 40 < window.innerHeight) {
         sidebar.style.width = sidebar.offsetWidth + 'px';
         sidebar.style.left = rect.left + 'px';
         sidebar.style.top = '20px';
         sidebar.style.position = 'fixed';
+        var content = sidebar.parentElement;
+        var overflow = sidebar.getBoundingClientRect().bottom - content.getBoundingClientRect().bottom;
+        if (overflow > 0) sidebar.style.top = (20 - overflow) + 'px';
       }
     };
     window.addEventListener('scroll', updateSidebar);
